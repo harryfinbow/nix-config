@@ -41,6 +41,13 @@
           };
         };
         languages = {
+          language-server = {
+            tofu-ls = {
+              command = lib.getExe' pkgs.tofu-ls "tofu-ls";
+              args = [ "serve" ];
+            };
+          };
+
           language = [
             {
               name = "go";
@@ -59,6 +66,18 @@
               formatter = {
                 command = lib.getExe pkgs.nixfmt;
               };
+            }
+            {
+              name = "hcl";
+              auto-format = true;
+              formatter = {
+                command = lib.getExe pkgs.opentofu;
+                args = [
+                  "fmt"
+                  "-"
+                ];
+              };
+              language-servers = [ "tofu-ls" ];
             }
             {
               name = "yaml";
