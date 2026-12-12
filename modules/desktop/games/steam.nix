@@ -6,9 +6,21 @@
         enable = true;
         extraCompatPackages = with pkgs; [ proton-ge-bin ];
       };
+
+      # Steam Remote Play
+      networking.firewall = {
+        allowedTCPPorts = [
+          27036
+          27037
+        ];
+        allowedUDPPorts = [
+          27031
+          27036
+        ];
+      };
     };
 
-  flake.modules.homeManager.steam =
+  flake.modules.homeManager.games =
     {
       config,
       lib,
@@ -18,10 +30,7 @@
     {
       home = lib.optionalAttrs (options.home ? persistence) {
         persistence."/persist".directories = [
-          {
-            directory = ".local/share/Steam";
-            method = "symlink";
-          }
+          ".local/share/Steam"
 
           # Steam Games
           ".config/unity3d/Ludeon Studios/RimWorld by Ludeon Studios" # Rimworld
