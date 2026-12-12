@@ -16,6 +16,8 @@
 
           while true; do
             gpuTemperature=$(/run/current-system/sw/bin/nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits)
+            gpuTemperature=''${gpuTemperature%%.*}
+
 
             if [ $gpuTemperature -lt 50 ]; then
               fanSpeed=50
