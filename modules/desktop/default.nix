@@ -14,6 +14,7 @@
     "dolphin"
     "foot"
     "fuzzel"
+    "spotify"
     "swayidle"
     "swaylock"
     "resources"
@@ -23,5 +24,6 @@
   flake.modules.homeManager."desktop/darwin".imports = with config.flake.modules.homeManager; [
     alacritty
     browser
+    spotify
   ];
 }
