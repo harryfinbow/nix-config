@@ -5,6 +5,7 @@
       home.packages = with pkgs; [
         # System
         btop
+        diskwatch
         dust
         fastfetch
 

@@ -43,5 +43,14 @@ topLevel: {
         };
       };
     };
+
+    fileSystems."/data" = {
+      device = "/dev/disk/by-uuid/48f5eb8c-d000-4a1c-ab6b-76a32b5b901b";
+      fsType = "btrfs";
+      options = [
+        "compress=zstd"
+        "noatime"
+      ];
+    };
   };
 }
